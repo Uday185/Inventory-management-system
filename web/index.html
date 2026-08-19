@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Warehouse & Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <i class="fa-solid fa-boxes-stacked logo-icon"></i>
+            <div>
+                <h1 class="logo-title">Smart Warehouse & Inventory Engine</h1>
+                <span class="badge">Standard C Core + Web API Bridge</span>
+            </div>
+        </div>
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab('inventoryTab')">
+                <i class="fa-solid fa-list-check"></i> Inventory Manager
+            </button>
+            <button class="tab-btn" onclick="switchTab('dsaTab')">
+                <i class="fa-solid fa-diagram-project"></i> DSA & Traversals
+            </button>
+            <button class="tab-btn" onclick="switchTab('routeTab')">
+                <i class="fa-solid fa-map-location-dot"></i> Warehouse Map (Dijkstra)
+            </button>
+            <button class="tab-btn" onclick="switchTab('knapsackTab')">
+                <i class="fa-solid fa-truck-ramp-box"></i> Knapsack Packing
+            </button>
+            <button class="tab-btn" onclick="switchTab('benchmarkTab')">
+                <i class="fa-solid fa-chart-line"></i> Sort/Search Lab
+            </button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <!-- TAB 1: INVENTORY MANAGER -->
+        <section id="inventoryTab" class="tab-content active">
+            <div class="card-grid">
+                <div class="glass-card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-warehouse"></i> Inventory Stock Catalog (Doubly Linked List)</h2>
+                        <button class="btn btn-secondary" onclick="fetchInventory()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item ID</th>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Stock</th>
+                                    <th>Unit Price</th>
+                                    <th>Weight (kg)</th>
+                                    <th>Aisle Zone</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <!-- Populated dynamically from C binary -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-calculator"></i> Stack Pricing Evaluator</h2>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                        Evaluates bulk pricing formulas using C Stack expression parser.
+                    </p>
+                    <div class="form-group">
+                        <label>Expression Formula (e.g. 2499.99 * 0.90 + 15):</label>
+                        <input type="text" id="exprInput" value="2499.99 * 0.90 + 15">
+                    </div>
+                    <button class="btn" onclick="evaluateExpression()"><i class="fa-solid fa-play"></i> Evaluate Stack</button>
+                    <div id="exprResult" style="margin-top: 1rem; font-weight: 600; color: var(--accent-cyan);"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 2: DSA & TRAVERSALS -->
+        <section id="dsaTab" class="tab-content">
+            <div class="card-grid">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-tree"></i> BST Indexing & Traversals</h2>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+                        Hierarchical tree organization of inventory records.
+                    </p>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                        <button class="btn" onclick="runBstTraversal('inorder')">Inorder (Sorted Catalog)</button>
+                        <button class="btn btn-secondary" onclick="runBstTraversal('preorder')">Preorder (Backup)</button>
+                        <button class="btn btn-secondary" onclick="runBstTraversal('postorder')">Postorder (Audit)</button>
+                    </div>
+                    <div id="treeOutput" class="terminal-window" style="min-height: 180px;">
+                        Click a traversal button to view C tree execution output...
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-dolly"></i> Pending Order Queue (FIFO)</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Item</th>
+                                    <th>Qty</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>#501</td><td>Acme Logistics</td><td>Barcode Scanner Pro</td><td>4</td><td><span style="color: var(--accent-amber);">PENDING</span></td></tr>
+                                <tr><td>#502</td><td>RoboTech Inc</td><td>Automated Guided Vehicle</td><td>1</td><td><span style="color: var(--accent-amber);">PENDING</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 3: WAREHOUSE MAP & DIJKSTRA -->
+        <section id="routeTab" class="tab-content">
+            <div class="card-grid">
+                <div class="glass-card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-route"></i> Interactive Warehouse Map & Dijkstra Shortest Path</h2>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-secondary" onclick="triggerGraphTraversal('bfs')">Run BFS</button>
+                            <button class="btn btn-secondary" onclick="triggerGraphTraversal('dfs')">Run DFS</button>
+                        </div>
+                    </div>
+                    <canvas id="warehouseCanvas" width="800" height="380"></canvas>
+                </div>
+
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-location-arrow"></i> Calculate Item Picking Path</h2>
+                    </div>
+                    <div class="form-group">
+                        <label>Start Zone:</label>
+                        <select id="srcZone">
+                            <option value="0">Zone 0: Receiving Dock</option>
+                            <option value="1">Zone 1: Tech Aisle A</option>
+                            <option value="2">Zone 2: Heavy Aisle B</option>
+                            <option value="3">Zone 3: Robotics Hub</option>
+                            <option value="4">Zone 4: Shipping Bay</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Destination Zone:</label>
+                        <select id="destZone">
+                            <option value="0">Zone 0: Receiving Dock</option>
+                            <option value="1">Zone 1: Tech Aisle A</option>
+                            <option value="2">Zone 2: Heavy Aisle B</option>
+                            <option value="3">Zone 3: Robotics Hub</option>
+                            <option value="4" selected>Zone 4: Shipping Bay</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="calculateDijkstraRoute()"><i class="fa-solid fa-bolt"></i> Run Dijkstra Algorithm</button>
+                    <div id="routeResult" style="margin-top: 1rem; line-height: 1.5;"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 4: KNAPSACK PACKING -->
+        <section id="knapsackTab" class="tab-content">
+            <div class="card-grid">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-truck-loading"></i> Truck Capacity Optimizer (Knapsack)</h2>
+                    </div>
+                    <div class="form-group">
+                        <label>Truck Maximum Weight Limit (kg): <span id="capVal" style="color: var(--accent-cyan); font-weight: 700;">200 kg</span></label>
+                        <input type="range" id="capacitySlider" min="50" max="600" step="10" value="200" oninput="document.getElementById('capVal').innerText = this.value + ' kg'">
+                    </div>
+                    <button class="btn" onclick="runKnapsackOptimization()"><i class="fa-solid fa-sliders"></i> Run Knapsack Solvers</button>
+                </div>
+
+                <div class="glass-card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-scale-balanced"></i> Algorithm Optimization Comparison</h2>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border-card);">
+                            <h3 style="color: var(--accent-cyan); font-size: 1rem; margin-bottom: 0.5rem;">Dynamic Programming (0/1)</h3>
+                            <div id="dpRes" style="font-size: 0.9rem; line-height: 1.6;">Click 'Run' to compute optimal value...</div>
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border-card);">
+                            <h3 style="color: var(--accent-purple); font-size: 1rem; margin-bottom: 0.5rem;">Greedy Technique (Fractional)</h3>
+                            <div id="greedyRes" style="font-size: 0.9rem; line-height: 1.6;">Click 'Run' to compute optimal value...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TAB 5: SORT / SEARCH LAB -->
+        <section id="benchmarkTab" class="tab-content">
+            <div class="card-grid">
+                <div class="glass-card" style="grid-column: span 3;">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-stopwatch"></i> Searching & Sorting Performance Benchmarking Suite</h2>
+                        <button class="btn" onclick="runBenchmark()"><i class="fa-solid fa-vial"></i> Execute Benchmark in C</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Category</th>
+                                    <th>Time Complexity</th>
+                                    <th>Comparisons</th>
+                                    <th>Swaps</th>
+                                    <th>Execution Time (ms)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="benchmarkTableBody">
+                                <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Click 'Execute Benchmark in C' to view performance analysis...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE C CONSOLE TERMINAL WINDOW -->
+        <div class="glass-card" style="margin-top: 2rem;">
+            <div class="card-header">
+                <h3 class="card-title" style="font-size: 0.95rem; color: var(--text-muted);"><i class="fa-solid fa-terminal"></i> Native C Executable Output Log</h3>
+            </div>
+            <div id="consoleLog" class="terminal-window">
+                <div class="terminal-line"><span class="terminal-prompt">$</span> Smart Warehouse C Core (warehouse.exe) bridge initialized.</div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
