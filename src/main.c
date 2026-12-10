@@ -18,14 +18,14 @@ WarehouseGraph* g_warehouse_graph = NULL;
 // Helper: Seed Default Sample Warehouse Inventory Data
 void seed_sample_inventory() {
     Item items[] = {
-        {101, "Industrial Robotic Arm", "Automation", 5, 2499.99, 120.0, 12499.95, 0},
-        {102, "Barcode Scanner Pro", "Hardware", 25, 149.50, 2.5, 3737.50, 1},
-        {103, "Pallet Jack Hydraulic", "Logistics", 12, 450.00, 75.0, 5400.00, 2},
-        {104, "Smart RFID Tags (1000x)", "Sensors", 100, 89.99, 1.2, 8999.00, 1},
-        {105, "Automated Guided Vehicle", "Robotics", 3, 8500.00, 350.0, 25500.00, 3},
-        {106, "Heavy Duty Steel Shelving", "Storage", 40, 199.99, 45.0, 7999.60, 4},
-        {107, "Thermal Label Printer", "Hardware", 18, 299.00, 8.0, 5382.00, 1},
-        {108, "Conveyor Belt Motor 5HP", "Machinery", 8, 890.00, 95.0, 7120.00, 2}
+        {101, "Mechanical Keyboard", "Peripherals", 35, 1599.99, 0.9, 55999.65, 0},
+        {102, "Wireless Mouse", "Peripherals", 60, 799.50, 0.4, 47970.00, 1},
+        {103, "Laser Printer", "Office", 18, 2490.00, 6.5, 44820.00, 2},
+        {104, "4K Monitor", "Display", 12, 18999.00, 3.2, 227988.00, 1},
+        {105, "UPS Battery", "Power", 22, 4500.00, 5.8, 99000.00, 3},
+        {106, "Laptop Stand", "Accessories", 40, 1499.00, 1.2, 59960.00, 4},
+        {107, "Webcam", "Accessories", 28, 2499.00, 0.7, 69972.00, 1},
+        {108, "Bluetooth Speaker", "Audio", 16, 3299.00, 1.1, 52784.00, 2}
     };
 
     int n = sizeof(items) / sizeof(items[0]);
@@ -34,20 +34,20 @@ void seed_sample_inventory() {
         g_bst_root = insert_bst(g_bst_root, items[i]);
     }
 
-    // Seed sample graph vertices (Zones 0-4)
+    // Seed sample city graph vertices (Metro hubs)
     g_warehouse_graph = create_warehouse_graph(5);
-    snprintf(g_warehouse_graph->vertices[0].name, 40, "Receiving Dock (Zone 0)");
-    snprintf(g_warehouse_graph->vertices[1].name, 40, "Aisle A - Tech (Zone 1)");
-    snprintf(g_warehouse_graph->vertices[2].name, 40, "Aisle B - Heavy (Zone 2)");
-    snprintf(g_warehouse_graph->vertices[3].name, 40, "Robotics Hub (Zone 3)");
-    snprintf(g_warehouse_graph->vertices[4].name, 40, "Shipping Bay (Zone 4)");
+    snprintf(g_warehouse_graph->vertices[0].name, 40, "Bangalore");
+    snprintf(g_warehouse_graph->vertices[1].name, 40, "Chennai");
+    snprintf(g_warehouse_graph->vertices[2].name, 40, "Kolkata");
+    snprintf(g_warehouse_graph->vertices[3].name, 40, "Delhi");
+    snprintf(g_warehouse_graph->vertices[4].name, 40, "Mumbai");
 
-    add_warehouse_edge(g_warehouse_graph, 0, 1, 15);
-    add_warehouse_edge(g_warehouse_graph, 0, 2, 25);
-    add_warehouse_edge(g_warehouse_graph, 1, 3, 10);
-    add_warehouse_edge(g_warehouse_graph, 2, 3, 20);
-    add_warehouse_edge(g_warehouse_graph, 3, 4, 12);
-    add_warehouse_edge(g_warehouse_graph, 1, 4, 30);
+    add_warehouse_edge(g_warehouse_graph, 0, 1, 250);
+    add_warehouse_edge(g_warehouse_graph, 0, 2, 800);
+    add_warehouse_edge(g_warehouse_graph, 1, 3, 1200);
+    add_warehouse_edge(g_warehouse_graph, 2, 3, 450);
+    add_warehouse_edge(g_warehouse_graph, 3, 4, 250);
+    add_warehouse_edge(g_warehouse_graph, 1, 4, 900);
 
     // Seed sample order queue
     Order o1 = {501, "Acme Logistics", 102, "Barcode Scanner Pro", 4, 598.00, "PENDING"};
@@ -122,6 +122,10 @@ void handle_json_command(int argc, char* argv[]) {
 
         ShortestPathResult path_res = find_shortest_picking_route(g_warehouse_graph, src, dest);
 
+        if (path_res.path_length == 0) {
+            printf("{\"status\":\"error\",\"error\":\"No route found between these cities\"}\n");
+            return;
+        }
         printf("{\"status\":\"success\",\"src\":%d,\"dest\":%d,\"distance\":%d,\"path\":[", src, dest, path_res.total_distance);
         for (int i = 0; i < path_res.path_length; i++) {
             if (i > 0) printf(",");
@@ -144,16 +148,16 @@ void interactive_menu() {
         printf("\n=========================================================\n");
         printf("   SMART WAREHOUSE & INVENTORY MANAGEMENT SYSTEM (C CLI) \n");
         printf("=========================================================\n");
-        printf(" 1. [Linear DS] Display Inventory (Linked List)\n");
-        printf(" 2. [Linear DS] Add New Item\n");
-        printf(" 3. [Linear DS] Delete Item & Push to Undo Stack\n");
-        printf(" 4. [Linear DS] View Pending Order Queue\n");
-        printf(" 5. [Linear DS] Evaluate Dynamic Pricing Expression\n");
-        printf(" 6. [Tree DS]   Inorder Traversal (BST Sorted Catalog)\n");
-        printf(" 7. [Graph DS]  BFS & DFS Warehouse Zone Traversals\n");
-        printf(" 8. [Algorithm] QuickSort & MergeSort Benchmark Suite\n");
-        printf(" 9. [Algorithm] Smart Truck Loading (0/1 Knapsack Solver)\n");
-        printf("10. [Algorithm] Dijkstra Shortest Picking Route\n");
+        printf(" 1. [Inventory] View Product Catalog\n");
+        printf(" 2. [Inventory] Add Product\n");
+        printf(" 3. [Inventory] Remove Product\n");
+        printf(" 4. [Orders]    View Pending Orders (Oldest First)\n");
+        printf(" 5. [Pricing]   Calculate Product Price\n");
+        printf(" 6. [Inventory] Browse Catalog by Item ID\n");
+        printf(" 7. [Network]   Review Connected Distribution Hubs\n");
+        printf(" 8. [Reports]   View Inventory Processing Performance\n");
+        printf(" 9. [Dispatch]  Compare Vehicle Load Plans\n");
+        printf("10. [Routing]   Find Fastest Delivery Route\n");
         printf(" 0. Exit System\n");
         printf("---------------------------------------------------------\n");
         printf("Enter your choice (0-10): ");
@@ -210,7 +214,7 @@ void interactive_menu() {
                 break;
             }
             case 6:
-                printf("\n=== BST INORDER TRAVERSAL (SORTED CATALOG) ===\n");
+                printf("\n=== PRODUCT CATALOG BY ITEM ID ===\n");
                 inorder_traversal(g_bst_root);
                 break;
             case 7:
@@ -227,8 +231,8 @@ void interactive_menu() {
                 int num_res = 0;
                 run_algorithm_benchmark(arr, count, res, &num_res);
 
-                printf("\n=== ALGORITHM PERFORMANCE BENCHMARK (%d items) ===\n", count);
-                printf("%-26s %-12s %-14s %-10s\n", "Algorithm", "Time (ms)", "Comparisons", "Swaps");
+                printf("\n=== INVENTORY PROCESSING PERFORMANCE (%d items) ===\n", count);
+                printf("%-26s %-12s %-14s %-10s\n", "Operation", "Time (ms)", "Comparisons", "Swaps");
                 printf("---------------------------------------------------------------\n");
                 for (int i = 0; i < num_res; i++) {
                     printf("%-26s %-12.4f %-14ld %-10ld\n",
@@ -248,10 +252,10 @@ void interactive_menu() {
                 KnapsackResult dp_res = solve_knapsack_dp(arr, count, cap);
                 KnapsackResult gr_res = solve_knapsack_greedy(arr, count, cap);
 
-                printf("\n=== 0/1 KNAPSACK TRUCK PACKING OPTIMIZATION ===\n");
-                printf("1. Dynamic Programming 0/1: Max Value = $%.2f | Weight = %.1f kg | Items = %d\n",
+                printf("\n=== VEHICLE LOAD PLAN COMPARISON ===\n");
+                printf("1. Whole-unit load plan    : Max Value = $%.2f | Weight = %.1f kg | Items = %d\n",
                        dp_res.max_value, dp_res.total_weight, dp_res.selected_count);
-                printf("2. Greedy Fractional      : Max Value = $%.2f | Weight = %.1f kg | Items = %d\n",
+                printf("2. Flexible-quantity plan : Max Value = $%.2f | Weight = %.1f kg | Items = %d\n",
                        gr_res.max_value, gr_res.total_weight, gr_res.selected_count);
                 free(arr);
                 break;
@@ -262,8 +266,8 @@ void interactive_menu() {
                 printf("Enter Target Zone ID (0-4): "); scanf("%d", &dest);
 
                 ShortestPathResult p = find_shortest_picking_route(g_warehouse_graph, src, dest);
-                printf("\n=== DIJKSTRA SHORTEST PICKING PATH ===\n");
-                printf("Total Distance: %d meters\nRoute Path: ", p.total_distance);
+                printf("\n=== FASTEST DELIVERY ROUTE ===\n");
+                printf("Total Distance: %d km\nRoute Path: ", p.total_distance);
                 for (int i = 0; i < p.path_length; i++) {
                     printf("%s %s", g_warehouse_graph->vertices[p.path[i]].name, (i < p.path_length - 1) ? "-> " : "");
                 }

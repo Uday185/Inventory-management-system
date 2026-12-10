@@ -120,10 +120,15 @@ ShortestPathResult find_shortest_picking_route(WarehouseGraph* graph, int src, i
     res.dest_zone = dest;
 
     if (!graph || src < 0 || src >= graph->num_vertices || dest < 0 || dest >= graph->num_vertices) {
+        res.total_distance = -1;
         return res;
     }
 
     int n = graph->num_vertices;
+    if (n > MAX_GRAPH_NODES) {
+        res.total_distance = -1;
+        return res;
+    }
     int dist[MAX_GRAPH_NODES];
     bool visited[MAX_GRAPH_NODES];
     int parent[MAX_GRAPH_NODES];
@@ -160,6 +165,10 @@ ShortestPathResult find_shortest_picking_route(WarehouseGraph* graph, int src, i
         }
     }
 
+    if (dist[dest] == 9999) {
+        res.total_distance = -1;
+        return res;
+    }
     res.total_distance = dist[dest];
 
     // Reconstruct path

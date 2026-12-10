@@ -1,4 +1,17 @@
 #include "../include/hierarchical_ds.h"
+#include <ctype.h>
+
+static int case_insensitive_compare(const char* a, const char* b) {
+    while (*a && *b) {
+        unsigned char ca = (unsigned char)*a;
+        unsigned char cb = (unsigned char)*b;
+        int diff = tolower(ca) - tolower(cb);
+        if (diff != 0) return diff;
+        a++;
+        b++;
+    }
+    return tolower((unsigned char)*a) - tolower((unsigned char)*b);
+}
 
 // --- 1. BINARY SEARCH TREE (BST) IMPLEMENTATION ---
 
@@ -43,10 +56,7 @@ BSTNode* search_bst_by_id(BSTNode* root, int id) {
 BSTNode* search_bst_by_name(BSTNode* root, const char* name) {
     if (root == NULL) return NULL;
 
-#ifdef _WIN32
-#define strcasecmp stricmp
-#endif
-    if (strcasecmp(root->data.name, name) == 0) return root;
+if (case_insensitive_compare(root->data.name, name) == 0) return root;
 
     BSTNode* left_res = search_bst_by_name(root->left, name);
     if (left_res) return left_res;
@@ -144,7 +154,7 @@ void bfs_traversal(WarehouseGraph* graph, int start_vertex) {
     visited[start_vertex] = true;
     queue[rear++] = start_vertex;
 
-    printf("\n--- BFS WAREHOUSE ZONE TRAVERSAL (Starting at %s) ---\n", graph->vertices[start_vertex].name);
+    printf("\n--- CONNECTED DISTRIBUTION HUBS (Starting at %s) ---\n", graph->vertices[start_vertex].name);
     while (front < rear) {
         int current = queue[front++];
         printf("[%s] -> ", graph->vertices[current].name);
@@ -182,7 +192,7 @@ void dfs_traversal(WarehouseGraph* graph, int start_vertex) {
     if (start_vertex < 0 || start_vertex >= graph->num_vertices) return;
 
     bool visited[MAX_GRAPH_NODES] = { false };
-    printf("\n--- DFS WAREHOUSE ZONE TRAVERSAL (Starting at %s) ---\n", graph->vertices[start_vertex].name);
+    printf("\n--- WAREHOUSE HUB CONNECTIONS (Starting at %s) ---\n", graph->vertices[start_vertex].name);
     dfs_util(graph, start_vertex, visited);
     printf("END\n");
 }

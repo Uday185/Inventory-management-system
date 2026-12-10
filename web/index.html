@@ -3,233 +3,489 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Warehouse & Inventory Management System</title>
+    <meta name="theme-color" content="#0b0f19">
+    <title>Apex Tech Logistics | Smarter logistics, in motion</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
     <header class="header">
-        <div class="logo-container">
-            <i class="fa-solid fa-boxes-stacked logo-icon"></i>
-            <div>
-                <h1 class="logo-title">Smart Warehouse & Inventory Engine</h1>
-                <span class="badge">Standard C Core + Web API Bridge</span>
-            </div>
-        </div>
-        <nav class="nav-tabs">
-            <button class="tab-btn active" onclick="switchTab('inventoryTab')">
-                <i class="fa-solid fa-list-check"></i> Inventory Manager
-            </button>
-            <button class="tab-btn" onclick="switchTab('dsaTab')">
-                <i class="fa-solid fa-diagram-project"></i> DSA & Traversals
-            </button>
-            <button class="tab-btn" onclick="switchTab('routeTab')">
-                <i class="fa-solid fa-map-location-dot"></i> Warehouse Map (Dijkstra)
-            </button>
-            <button class="tab-btn" onclick="switchTab('knapsackTab')">
-                <i class="fa-solid fa-truck-ramp-box"></i> Knapsack Packing
-            </button>
-            <button class="tab-btn" onclick="switchTab('benchmarkTab')">
-                <i class="fa-solid fa-chart-line"></i> Sort/Search Lab
-            </button>
+        <a class="logo-container" href="#home" aria-label="Apex Tech Logistics home">
+            <img class="company-logo" src="assets/apex-tech-logistics.png" alt="Apex Tech Logistics globe and delivery truck logo"
+                 onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'company-logo logo-fallback',innerHTML:'<i class=&quot;fa-solid fa-truck-fast&quot;></i>'}))">
+            <span class="logo-title">Apex Tech Logistics</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleCompanyNav()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="company-nav" id="companyNav" aria-label="Company navigation">
+            <a href="#why-us">Why choose us</a>
+            <a href="#products">Products</a>
+            <a href="#learning">Learning</a>
+            <a href="#solutions">Solutions</a>
+            <a class="nav-cta" href="#dashboard"><i class="fa-solid fa-gauge-high"></i> Open dashboard</a>
         </nav>
     </header>
 
     <main class="main-content">
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="status-dot"></span> Connected logistics. Clear decisions.</span>
+                <h1>Move every order<br>with <span>confidence.</span></h1>
+                <p>Apex Tech Logistics brings inventory, city operations and delivery planning together in one practical workspace.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="#dashboard"><i class="fa-solid fa-arrow-right"></i> Explore the dashboard</a>
+                    <a class="text-link" href="#solutions">See how it works <i class="fa-solid fa-arrow-down"></i></a>
+                </div>
+                <div class="hero-proof">
+                    <span><i class="fa-solid fa-boxes-stacked"></i> One live stock view</span>
+                    <span><i class="fa-solid fa-route"></i> Five-city route planning</span>
+                    <span><i class="fa-solid fa-bell"></i> Low-stock alerts</span>
+                </div>
+            </div>
+            <div class="hero-visual" aria-label="Connected logistics network illustration">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="visual-center"><i class="fa-solid fa-truck-fast"></i></div>
+                <span class="map-node node-one"><i class="fa-solid fa-location-dot"></i><b>Bengaluru</b></span>
+                <span class="map-node node-two"><i class="fa-solid fa-location-dot"></i><b>Mumbai</b></span>
+                <span class="map-node node-three"><i class="fa-solid fa-location-dot"></i><b>Chennai</b></span>
+                <div class="route-chip"><span class="status-dot"></span> Network online</div>
+                <div class="float-card"><i class="fa-solid fa-chart-line"></i><span><b id="heroUnits">One clear picture</b><small id="heroUnitsSub">Stock to doorstep</small></span></div>
+            </div>
+            <a class="scroll-cue" href="#why-us" aria-label="Scroll to Why choose us"><i class="fa-solid fa-arrow-down"></i></a>
+        </section>
 
-        <!-- TAB 1: INVENTORY MANAGER -->
-        <section id="inventoryTab" class="tab-content active">
-            <div class="card-grid">
-                <div class="glass-card" style="grid-column: span 2;">
+        <section class="story-section" id="why-us">
+            <div class="section-heading reveal">
+                <span class="eyebrow">WHY APEX</span>
+                <h2>Less guesswork. <span>Better moves.</span></h2>
+                <p>Tools built around the real decisions that keep a supply chain moving.</p>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card reveal">
+                    <span class="feature-icon cyan"><i class="fa-solid fa-eye"></i></span>
+                    <h3>See your stock clearly</h3>
+                    <p>Bring quantities, value, suppliers and city locations into one easy-to-scan inventory view.</p>
+                </article>
+                <article class="feature-card reveal">
+                    <span class="feature-icon violet"><i class="fa-solid fa-route"></i></span>
+                    <h3>Plan with purpose</h3>
+                    <p>Compare city connections and find a practical route before the next dispatch leaves.</p>
+                </article>
+                <article class="feature-card reveal">
+                    <span class="feature-icon green"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    <h3>Make every load count</h3>
+                    <p>Test vehicle capacity against shipment value and make better use of available space.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="story-section section-tint" id="products">
+            <div class="section-heading reveal">
+                <span class="eyebrow">THE WORKSPACE</span>
+                <h2>Everything you need, <span>in one place.</span></h2>
+                <p>A connected set of tools for day-to-day inventory and distribution work.</p>
+            </div>
+            <div class="product-grid">
+                <article class="product-card reveal">
+                    <i class="fa-solid fa-box-open"></i>
+                    <div><h3>Inventory control</h3><p>Review stock, product value, suppliers and locations. Add, update and manage catalog items.</p></div>
+                    <button class="card-link" onclick="openDashboardTool('inventoryTab')">Explore inventory <i class="fa-solid fa-arrow-right"></i></button>
+                </article>
+                <article class="product-card reveal">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <div><h3>Distribution planning</h3><p>Visualize the city network, compare paths and plan efficient movement between hubs.</p></div>
+                    <button class="card-link" onclick="openDashboardTool('routeTab')">Explore routes <i class="fa-solid fa-arrow-right"></i></button>
+                </article>
+                <article class="product-card reveal">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <div><h3>Operations insights</h3><p>Compare loading approaches and review performance reports for your inventory workflows.</p></div>
+                    <button class="card-link" onclick="openDashboardTool('benchmarkTab')">Explore insights <i class="fa-solid fa-arrow-right"></i></button>
+                </article>
+            </div>
+        </section>
+
+        <section class="story-section" id="learning">
+            <div class="section-heading reveal">
+                <span class="eyebrow">LEARNING CENTER</span>
+                <h2>Know what’s <span>behind the numbers.</span></h2>
+                <p>Quick guides to the ideas that power the dashboard. Select a topic to learn more.</p>
+            </div>
+            <div class="learning-grid">
+                <details class="learning-card reveal">
+                    <summary><span><i class="fa-solid fa-sitemap"></i> City stock audit</span><i class="fa-solid fa-plus"></i></summary>
+                    <p>Catalog traversal organizes inventory records into useful sorted, backup and audit views for a quick stock review.</p>
+                </details>
+                <details class="learning-card reveal">
+                    <summary><span><i class="fa-solid fa-location-arrow"></i> Route planning</span><i class="fa-solid fa-plus"></i></summary>
+                    <p>Network traversal explores connected cities, while shortest-path planning compares routes between your chosen origin and destination.</p>
+                </details>
+                <details class="learning-card reveal">
+                    <summary><span><i class="fa-solid fa-scale-balanced"></i> Load optimization</span><i class="fa-solid fa-plus"></i></summary>
+                    <p>Compare complete-unit and flexible-quantity load plans to choose the right product mix for each shipment.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="story-section section-tint" id="solutions">
+            <div class="section-heading reveal">
+                <span class="eyebrow">SOLUTIONS</span>
+                <h2>From busywork to <span>better flow.</span></h2>
+                <p>Practical support for teams coordinating stock and deliveries across locations.</p>
+            </div>
+            <div class="solution-strip">
+                <div class="reveal"><span class="solution-number">01</span><h3>Know what’s available</h3><p>Keep product quantities and locations visible as the catalog changes.</p></div>
+                <div class="reveal"><span class="solution-number">02</span><h3>Coordinate city hubs</h3><p>Review stock by city and map the connections between distribution points.</p></div>
+                <div class="reveal"><span class="solution-number">03</span><h3>Dispatch thoughtfully</h3><p>Explore routes and vehicle capacity before deciding how to move an order.</p></div>
+            </div>
+            <div class="solution-cta reveal">
+                <div><span class="eyebrow">READY WHEN YOU ARE</span><h3>Put your operations in motion.</h3></div>
+                <a class="btn" href="#dashboard">Open the live workspace <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- ===================== DASHBOARD ===================== -->
+        <section class="dashboard-section" id="dashboard">
+            <div class="dashboard-heading">
+                <div>
+                    <span class="eyebrow">APEX OPERATIONS</span>
+                    <h2>Your logistics <span>dashboard</span></h2>
+                    <p>Manage live stock, city routes, shipment loads and performance.</p>
+                </div>
+                <div class="heading-actions">
+                    <span class="live-pill" id="livePill" data-state="loading"><span class="status-dot"></span> <span id="livePillText">Connecting…</span></span>
+                    <span class="local-pill" id="localPill" hidden><i class="fa-solid fa-pen-to-square"></i> Unsynced local edits</span>
+                </div>
+            </div>
+
+            <!-- KPI strip -->
+            <div class="kpi-grid" id="kpiGrid">
+                <div class="kpi-card" style="--kpi: var(--accent-blue)">
+                    <span class="kpi-icon"><i class="fa-solid fa-cubes"></i></span>
+                    <div><span class="kpi-label">Total units</span><strong class="kpi-value" id="totalUnits">0</strong><small class="kpi-sub" id="kpiSkus">0 products</small></div>
+                </div>
+                <div class="kpi-card" style="--kpi: var(--accent-emerald)">
+                    <span class="kpi-icon"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+                    <div><span class="kpi-label">Inventory value <em>(incl. GST)</em></span><strong class="kpi-value" id="inventoryValue">₹0</strong><small class="kpi-sub" id="kpiValueSub">across all cities</small></div>
+                </div>
+                <button class="kpi-card kpi-action" id="kpiLowCard" type="button" style="--kpi: var(--accent-amber)" onclick="showLowStock()" aria-label="Show low stock items">
+                    <span class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                    <div><span class="kpi-label">Needs restock</span><strong class="kpi-value" id="kpiLow">0</strong><small class="kpi-sub" id="kpiLowSub">All stocked up</small></div>
+                </button>
+                <button class="kpi-card kpi-action" type="button" style="--kpi: var(--accent-purple)" onclick="showOpenOrders()" aria-label="Show open orders">
+                    <span class="kpi-icon"><i class="fa-solid fa-receipt"></i></span>
+                    <div><span class="kpi-label">Open orders</span><strong class="kpi-value" id="kpiOrders">0</strong><small class="kpi-sub" id="kpiOrdersSub">Nothing waiting</small></div>
+                </button>
+                <div class="kpi-card" style="--kpi: var(--accent-cyan)">
+                    <span class="kpi-icon"><i class="fa-solid fa-handshake"></i></span>
+                    <div><span class="kpi-label">Suppliers</span><strong class="kpi-value" id="supplierCount">0</strong><small class="kpi-sub" id="kpiCities">0 city hubs</small></div>
+                </div>
+            </div>
+
+            <nav class="nav-tabs" role="tablist" aria-label="Dashboard tools">
+                <button class="tab-btn active" role="tab" aria-selected="true" data-tab="inventoryTab" onclick="switchTab('inventoryTab', this)">
+                    <i class="fa-solid fa-list-check"></i> Inventory Control
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="dsaTab" onclick="switchTab('dsaTab', this)">
+                    <i class="fa-solid fa-diagram-project"></i> City Stock Audit
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="routeTab" onclick="switchTab('routeTab', this)">
+                    <i class="fa-solid fa-map-location-dot"></i> Delivery Route Planner
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="knapsackTab" onclick="switchTab('knapsackTab', this)">
+                    <i class="fa-solid fa-truck-ramp-box"></i> Load Optimizer
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="benchmarkTab" onclick="switchTab('benchmarkTab', this)">
+                    <i class="fa-solid fa-chart-line"></i> Sales Performance
+                </button>
+            </nav>
+        </section>
+
+        <!-- TAB 1: INVENTORY -->
+        <section id="inventoryTab" class="tab-content active" role="tabpanel">
+            <div id="lowStockBanner" class="alert-banner" hidden>
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="lowStockText"></span>
+                <button class="btn btn-small btn-secondary" type="button" onclick="showLowStock()">Review</button>
+            </div>
+
+            <div class="card-grid cols-3">
+                <div class="glass-card span-3">
                     <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-warehouse"></i> Inventory Stock Catalog (Doubly Linked List)</h2>
-                        <button class="btn btn-secondary" onclick="fetchInventory()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                        <h2 class="card-title"><i class="fa-solid fa-warehouse"></i> Inventory Stock Catalog</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary btn-small" type="button" onclick="exportInventoryCsv()" title="Download the current view as CSV"><i class="fa-solid fa-file-arrow-down"></i> <span class="hide-sm">Export CSV</span></button>
+                            <button class="btn btn-secondary btn-small" type="button" onclick="fetchInventory(true)" title="Reload from the C inventory service"><i class="fa-solid fa-rotate-right"></i> <span class="hide-sm">Sync</span></button>
+                        </div>
                     </div>
-                    <div class="table-container">
-                        <table>
+
+                    <div class="toolbar">
+                        <label class="search-box" for="inventorySearch">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search" id="inventorySearch" placeholder="Search name, ID, supplier, city…  ( press / )" autocomplete="off">
+                        </label>
+                        <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select>
+                        <select id="cityFilter" aria-label="Filter by city"><option value="all">All cities</option></select>
+                        <label class="check-chip"><input type="checkbox" id="lowOnly"> <span><i class="fa-solid fa-triangle-exclamation"></i> Low stock only</span></label>
+                    </div>
+
+                    <div class="table-container tall">
+                        <table id="inventoryTable">
                             <thead>
                                 <tr>
-                                    <th>Item ID</th>
-                                    <th>Item Name</th>
-                                    <th>Category</th>
-                                    <th>Stock</th>
-                                    <th>Unit Price</th>
-                                    <th>Weight (kg)</th>
-                                    <th>Aisle Zone</th>
+                                    <th data-sort="id" aria-sort="ascending"><button type="button">ID <i class="fa-solid fa-sort"></i></button></th>
+                                    <th data-sort="name"><button type="button">Item <i class="fa-solid fa-sort"></i></button></th>
+                                    <th data-sort="category"><button type="button">Category <i class="fa-solid fa-sort"></i></button></th>
+                                    <th data-sort="quantity"><button type="button">Stock <i class="fa-solid fa-sort"></i></button></th>
+                                    <th data-sort="price" class="num"><button type="button">Unit price <i class="fa-solid fa-sort"></i></button></th>
+                                    <th data-sort="total" class="num"><button type="button">Value + GST <i class="fa-solid fa-sort"></i></button></th>
+                                    <th data-sort="aisle"><button type="button">City <i class="fa-solid fa-sort"></i></button></th>
+                                    <th class="actions-col"><span class="sr-only">Actions</span></th>
                                 </tr>
                             </thead>
-                            <tbody id="inventoryTableBody">
-                                <!-- Populated dynamically from C binary -->
-                            </tbody>
+                            <tbody id="inventoryTableBody"></tbody>
                         </table>
                     </div>
+                    <div class="table-foot" id="inventoryFoot"></div>
+                </div>
+
+
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-chart-pie"></i> Stock Breakdown</h2>
+                    </div>
+                    <h4 class="sub-title">Units by city</h4>
+                    <div id="citySummary" class="bar-list"></div>
+                    <h4 class="sub-title">Units by supplier</h4>
+                    <div id="supplierSummary" class="bar-list"></div>
+                </div>
+
+                <div class="glass-card span-2">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-sliders"></i> Stock Operations</h2>
+                        <div class="segmented" role="tablist" aria-label="Stock operation">
+                            <button type="button" class="seg active" data-op="add"><i class="fa-solid fa-plus"></i> Add</button>
+                            <button type="button" class="seg" data-op="update"><i class="fa-solid fa-pen"></i> Update</button>
+                            <button type="button" class="seg" data-op="delete"><i class="fa-solid fa-trash"></i> Delete</button>
+                        </div>
+                    </div>
+
+                    <form class="op-panel active" id="opAdd" data-op="add" onsubmit="event.preventDefault(); addInventoryItem();">
+                        <div class="form-grid">
+                            <div class="form-group"><label for="addItemName">Item name *</label><input type="text" id="addItemName" placeholder="e.g. USB Hub" maxlength="49" required /></div>
+                            <div class="form-group"><label for="addItemCategory">Category *</label><input type="text" id="addItemCategory" list="categoryList" placeholder="e.g. Accessories" maxlength="29" required /><datalist id="categoryList"></datalist></div>
+                            <div class="form-group"><label for="addItemSupplier">Supplier</label><input type="text" id="addItemSupplier" placeholder="e.g. PrimeTech" /></div>
+                            <div class="form-group"><label for="addItemCity">City</label>
+                                <select id="addItemCity">
+                                    <option value="Bangalore">Bangalore</option><option value="Chennai">Chennai</option><option value="Kolkata">Kolkata</option><option value="Delhi">Delhi</option><option value="Mumbai">Mumbai</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label for="addItemPrice">Price (₹)</label><input type="number" id="addItemPrice" min="0" step="0.01" value="1500" /></div>
+                            <div class="form-group"><label for="addItemGst">GST %</label>
+                                <select id="addItemGst"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select>
+                            </div>
+                            <div class="form-group"><label for="addItemQty">Stock qty</label><input type="number" id="addItemQty" min="0" step="1" value="25" /></div>
+                            <div class="form-group"><label for="addItemWeight">Weight (kg)</label><input type="number" id="addItemWeight" min="0" step="0.1" value="1" /></div>
+                        </div>
+                        <button class="btn" type="submit"><i class="fa-solid fa-plus"></i> Add item</button>
+                    </form>
+
+                    <form class="op-panel" id="opUpdate" data-op="update" onsubmit="event.preventDefault(); updateInventoryItem();">
+                        <div class="form-grid">
+                            <div class="form-group span-all"><label for="editItemSelect">Select item</label><select id="editItemSelect"></select></div>
+                            <div class="form-group"><label for="editItemQty">New qty</label><input type="number" id="editItemQty" min="0" step="1" value="10" /></div>
+                            <div class="form-group"><label for="editItemPrice">New price (₹)</label><input type="number" id="editItemPrice" min="0" step="0.01" value="1500" /></div>
+                            <div class="form-group"><label for="editItemGst">GST %</label>
+                                <select id="editItemGst"><option>0</option><option>5</option><option>12</option><option selected>18</option><option>28</option></select>
+                            </div>
+                        </div>
+                        <button class="btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save changes</button>
+                    </form>
+
+                    <form class="op-panel" id="opDelete" data-op="delete" onsubmit="event.preventDefault(); deleteInventoryItem();">
+                        <div class="form-grid">
+                            <div class="form-group span-all"><label for="deleteItemSelect">Select item</label><select id="deleteItemSelect"></select></div>
+                        </div>
+                        <p class="hint"><i class="fa-solid fa-circle-info"></i> You will be asked to confirm before anything is removed.</p>
+                        <button class="btn btn-danger" type="submit"><i class="fa-solid fa-trash"></i> Delete item</button>
+                    </form>
                 </div>
 
                 <div class="glass-card">
                     <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-calculator"></i> Stack Pricing Evaluator</h2>
+                        <h2 class="card-title"><i class="fa-solid fa-calculator"></i> GST Pricing Calculator</h2>
                     </div>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                        Evaluates bulk pricing formulas using C Stack expression parser.
-                    </p>
-                    <div class="form-group">
-                        <label>Expression Formula (e.g. 2499.99 * 0.90 + 15):</label>
-                        <input type="text" id="exprInput" value="2499.99 * 0.90 + 15">
+                    <p class="hint">Use the pricing calculator with <code>+ − * / ( )</code> and decimal values.</p>
+                    <form onsubmit="event.preventDefault(); evaluateExpression();">
+                        <div class="form-group">
+                            <label for="exprInput">Pricing formula</label>
+                            <input type="text" id="exprInput" value="2499.99 * 0.90 + 15" spellcheck="false" autocomplete="off">
+                        </div>
+                        <div class="chip-row" aria-label="Formula shortcuts">
+                            <button type="button" class="chip" data-expr="1000 * 1.05">+5% GST</button>
+                            <button type="button" class="chip" data-expr="1000 * 1.12">+12% GST</button>
+                            <button type="button" class="chip" data-expr="1000 * 1.18">+18% GST</button>
+                            <button type="button" class="chip" data-expr="1000 * 1.28">+28% GST</button>
+                            <button type="button" class="chip" data-expr="(1000 - 1000 * 0.10) * 1.18">10% off + GST</button>
+                        </div>
+                        <button class="btn" type="submit"><i class="fa-solid fa-play"></i> Calculate price</button>
+                    </form>
+                    <div id="exprResult" class="result-line" aria-live="polite"></div>
+                    <ul class="history-list" id="exprHistory"></ul>
+                </div>
+
+                <div class="glass-card span-2">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-receipt"></i> Sales Order Tracker</h2>
+                        <div class="segmented" id="orderFilter" aria-label="Filter orders">
+                            <button type="button" class="seg active" data-status="all">All</button>
+                            <button type="button" class="seg" data-status="open">Open</button>
+                            <button type="button" class="seg" data-status="Delivered">Delivered</button>
+                        </div>
                     </div>
-                    <button class="btn" onclick="evaluateExpression()"><i class="fa-solid fa-play"></i> Evaluate Stack</button>
-                    <div id="exprResult" style="margin-top: 1rem; font-weight: 600; color: var(--accent-cyan);"></div>
+                    <div class="order-layout">
+                        <form class="order-form" onsubmit="event.preventDefault(); createSalesOrder();">
+                            <h4 class="sub-title">New order</h4>
+                            <div class="form-group"><label for="orderItemSelect">Product</label><select id="orderItemSelect"></select></div>
+                            <div class="form-group"><label for="orderCustomer">Customer name</label><input type="text" id="orderCustomer" placeholder="Customer name" /></div>
+                            <div class="form-group"><label for="orderQty">Quantity <span class="muted" id="orderAvail"></span></label><input type="number" id="orderQty" min="1" step="1" value="1" /></div>
+                            <div class="order-total" id="orderTotalPreview">Total ₹0</div>
+                            <button class="btn" type="submit"><i class="fa-solid fa-cart-plus"></i> Create order</button>
+                        </form>
+                        <div class="table-container">
+                            <table>
+                                <thead><tr><th>Order</th><th>Customer</th><th>Item</th><th>Qty</th><th class="num">Total</th><th>Status</th><th class="actions-col"><span class="sr-only">Actions</span></th></tr></thead>
+                                <tbody id="salesOrderTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- TAB 2: CITY STOCK AUDIT -->
+        <section id="dsaTab" class="tab-content" role="tabpanel">
+            <div class="card-grid cols-3">
+                <div class="glass-card span-2">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-tree"></i> Inventory Index &amp; City Stock Audit</h2>
+                    </div>
+                    <p class="hint">Your live catalog is organised as a binary search tree by item ID. Pick a review to walk the tree in that order.</p>
+                    <div class="btn-row">
+                        <button class="btn" id="bstBtnInorder" onclick="runBstTraversal('inorder')"><i class="fa-solid fa-arrow-down-1-9"></i> Sorted Catalog</button>
+                        <button class="btn btn-secondary" id="bstBtnPreorder" onclick="runBstTraversal('preorder')"><i class="fa-solid fa-copy"></i> Backup View</button>
+                        <button class="btn btn-secondary" id="bstBtnPostorder" onclick="runBstTraversal('postorder')"><i class="fa-solid fa-clipboard-check"></i> Audit View</button>
+                    </div>
+                    <div class="tree-wrap" id="treeWrap"><div id="treeSvgHost" class="tree-host"></div></div>
+                    <div id="treeOutput" class="terminal-window tree-output">Choose a view to review inventory records by ID…</div>
+                </div>
 
-        <!-- TAB 2: DSA & TRAVERSALS -->
-        <section id="dsaTab" class="tab-content">
-            <div class="card-grid">
                 <div class="glass-card">
                     <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-tree"></i> BST Indexing & Traversals</h2>
+                        <h2 class="card-title"><i class="fa-solid fa-dolly"></i> Pending Orders <span class="muted">(oldest first)</span></h2>
+                        <span class="badge" id="queueCount">0</span>
                     </div>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-                        Hierarchical tree organization of inventory records.
-                    </p>
-                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                        <button class="btn" onclick="runBstTraversal('inorder')">Inorder (Sorted Catalog)</button>
-                        <button class="btn btn-secondary" onclick="runBstTraversal('preorder')">Preorder (Backup)</button>
-                        <button class="btn btn-secondary" onclick="runBstTraversal('postorder')">Postorder (Audit)</button>
+                    <ol class="queue-list" id="queueList"></ol>
+                    <button class="btn btn-block" id="dispatchNextBtn" onclick="dispatchNextOrder()"><i class="fa-solid fa-truck-fast"></i> Pack next order</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ROUTES -->
+        <section id="routeTab" class="tab-content" role="tabpanel">
+            <div class="card-grid cols-3">
+                <div class="glass-card span-2">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-route"></i> Metro Distribution Map</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary btn-small" onclick="triggerGraphTraversal('bfs')"><i class="fa-solid fa-circle-nodes"></i> City Network View</button>
+                            <button class="btn btn-secondary btn-small" onclick="triggerGraphTraversal('dfs')"><i class="fa-solid fa-satellite-dish"></i> Dispatch Scan</button>
+                        </div>
                     </div>
-                    <div id="treeOutput" class="terminal-window" style="min-height: 180px;">
-                        Click a traversal button to view C tree execution output...
+                    <div class="canvas-wrap">
+                        <canvas id="warehouseCanvas" width="800" height="380" aria-label="Map of the five-city distribution network"></canvas>
+                        <div class="map-legend">
+                            <span><i class="dot dot-node"></i> Hub</span>
+                            <span><i class="dot dot-path"></i> Selected route</span>
+                            <span class="muted">Tip: click two hubs on the map to set start and destination</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="glass-card">
                     <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-dolly"></i> Pending Order Queue (FIFO)</h2>
+                        <h2 class="card-title"><i class="fa-solid fa-location-arrow"></i> Fastest Delivery Route</h2>
+                    </div>
+                    <div class="form-group"><label for="srcZone">Start city</label>
+                        <select id="srcZone"><option value="0">Bangalore</option><option value="1">Chennai</option><option value="2">Kolkata</option><option value="3">Delhi</option><option value="4">Mumbai</option></select>
+                    </div>
+                    <button class="swap-btn" type="button" onclick="swapCities()" aria-label="Swap start and destination"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
+                    <div class="form-group"><label for="destZone">Destination city</label>
+                        <select id="destZone"><option value="0">Bangalore</option><option value="1">Chennai</option><option value="2">Kolkata</option><option value="3">Delhi</option><option value="4" selected>Mumbai</option></select>
+                    </div>
+                    <button class="btn btn-block" onclick="calculateBestRoute()"><i class="fa-solid fa-bolt"></i> Find best route</button>
+                    <div id="routeResult" class="route-result" aria-live="polite"><p class="empty-state"><i class="fa-solid fa-map-pin"></i> Pick two cities to see the quickest way between them.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LOAD OPTIMIZER -->
+        <section id="knapsackTab" class="tab-content" role="tabpanel">
+            <div class="card-grid cols-3">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-truck-loading"></i> Vehicle Load Optimizer</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="capacitySlider">Vehicle maximum load: <span id="capVal" class="accent-text">200 kg</span></label>
+                        <input type="range" id="capacitySlider" min="50" max="600" step="10" value="200">
+                        <div class="range-scale"><span>50 kg</span><span>Van</span><span>Truck</span><span>600 kg</span></div>
+                    </div>
+                    <div class="chip-row">
+                        <button type="button" class="chip" data-cap="100">Bike · 100</button>
+                        <button type="button" class="chip" data-cap="200">Van · 200</button>
+                        <button type="button" class="chip" data-cap="400">Mini truck · 400</button>
+                        <button type="button" class="chip" data-cap="600">Truck · 600</button>
+                    </div>
+                    <button class="btn btn-block" onclick="runLoadOptimization()"><i class="fa-solid fa-sliders"></i> Optimize load plan</button>
+                </div>
+
+                <div class="glass-card span-2">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-scale-balanced"></i> Load Plan Comparison</h2>
+                        <span class="verdict" id="knapVerdict" hidden></span>
+                    </div>
+                    <div class="compare-grid">
+                        <div class="compare-card dp">
+                            <h3><i class="fa-solid fa-cubes"></i> Whole-Unit Load Plan <small>(complete units only)</small></h3>
+                            <div id="dpRes" class="compare-body"><p class="empty-state">Run the optimizer to compare plans.</p></div>
+                        </div>
+                        <div class="compare-card greedy">
+                            <h3><i class="fa-solid fa-bolt"></i> Flexible-Quantity Load Plan <small>(partial quantities allowed)</small></h3>
+                            <div id="greedyRes" class="compare-body"><p class="empty-state">Run the optimizer to compare plans.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: PERFORMANCE -->
+        <section id="benchmarkTab" class="tab-content" role="tabpanel">
+            <div class="card-grid cols-3">
+                <div class="glass-card span-3">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fa-solid fa-stopwatch"></i> Sales &amp; Inventory Performance</h2>
+                        <button class="btn btn-small" onclick="runBenchmark()"><i class="fa-solid fa-play"></i> Run performance report</button>
                     </div>
                     <div class="table-container">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>Order ID</th>
-                                    <th>Customer</th>
-                                    <th>Item</th>
-                                    <th>Qty</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>#501</td><td>Acme Logistics</td><td>Barcode Scanner Pro</td><td>4</td><td><span style="color: var(--accent-amber);">PENDING</span></td></tr>
-                                <tr><td>#502</td><td>RoboTech Inc</td><td>Automated Guided Vehicle</td><td>1</td><td><span style="color: var(--accent-amber);">PENDING</span></td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- TAB 3: WAREHOUSE MAP & DIJKSTRA -->
-        <section id="routeTab" class="tab-content">
-            <div class="card-grid">
-                <div class="glass-card" style="grid-column: span 2;">
-                    <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-route"></i> Interactive Warehouse Map & Dijkstra Shortest Path</h2>
-                        <div style="display: flex; gap: 0.5rem;">
-                            <button class="btn btn-secondary" onclick="triggerGraphTraversal('bfs')">Run BFS</button>
-                            <button class="btn btn-secondary" onclick="triggerGraphTraversal('dfs')">Run DFS</button>
-                        </div>
-                    </div>
-                    <canvas id="warehouseCanvas" width="800" height="380"></canvas>
-                </div>
-
-                <div class="glass-card">
-                    <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-location-arrow"></i> Calculate Item Picking Path</h2>
-                    </div>
-                    <div class="form-group">
-                        <label>Start Zone:</label>
-                        <select id="srcZone">
-                            <option value="0">Zone 0: Receiving Dock</option>
-                            <option value="1">Zone 1: Tech Aisle A</option>
-                            <option value="2">Zone 2: Heavy Aisle B</option>
-                            <option value="3">Zone 3: Robotics Hub</option>
-                            <option value="4">Zone 4: Shipping Bay</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Destination Zone:</label>
-                        <select id="destZone">
-                            <option value="0">Zone 0: Receiving Dock</option>
-                            <option value="1">Zone 1: Tech Aisle A</option>
-                            <option value="2">Zone 2: Heavy Aisle B</option>
-                            <option value="3">Zone 3: Robotics Hub</option>
-                            <option value="4" selected>Zone 4: Shipping Bay</option>
-                        </select>
-                    </div>
-                    <button class="btn" onclick="calculateDijkstraRoute()"><i class="fa-solid fa-bolt"></i> Run Dijkstra Algorithm</button>
-                    <div id="routeResult" style="margin-top: 1rem; line-height: 1.5;"></div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- TAB 4: KNAPSACK PACKING -->
-        <section id="knapsackTab" class="tab-content">
-            <div class="card-grid">
-                <div class="glass-card">
-                    <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-truck-loading"></i> Truck Capacity Optimizer (Knapsack)</h2>
-                    </div>
-                    <div class="form-group">
-                        <label>Truck Maximum Weight Limit (kg): <span id="capVal" style="color: var(--accent-cyan); font-weight: 700;">200 kg</span></label>
-                        <input type="range" id="capacitySlider" min="50" max="600" step="10" value="200" oninput="document.getElementById('capVal').innerText = this.value + ' kg'">
-                    </div>
-                    <button class="btn" onclick="runKnapsackOptimization()"><i class="fa-solid fa-sliders"></i> Run Knapsack Solvers</button>
-                </div>
-
-                <div class="glass-card" style="grid-column: span 2;">
-                    <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-scale-balanced"></i> Algorithm Optimization Comparison</h2>
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border-card);">
-                            <h3 style="color: var(--accent-cyan); font-size: 1rem; margin-bottom: 0.5rem;">Dynamic Programming (0/1)</h3>
-                            <div id="dpRes" style="font-size: 0.9rem; line-height: 1.6;">Click 'Run' to compute optimal value...</div>
-                        </div>
-                        <div style="background: rgba(255, 255, 255, 0.03); padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border-card);">
-                            <h3 style="color: var(--accent-purple); font-size: 1rem; margin-bottom: 0.5rem;">Greedy Technique (Fractional)</h3>
-                            <div id="greedyRes" style="font-size: 0.9rem; line-height: 1.6;">Click 'Run' to compute optimal value...</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- TAB 5: SORT / SEARCH LAB -->
-        <section id="benchmarkTab" class="tab-content">
-            <div class="card-grid">
-                <div class="glass-card" style="grid-column: span 3;">
-                    <div class="card-header">
-                        <h2 class="card-title"><i class="fa-solid fa-stopwatch"></i> Searching & Sorting Performance Benchmarking Suite</h2>
-                        <button class="btn" onclick="runBenchmark()"><i class="fa-solid fa-vial"></i> Execute Benchmark in C</button>
-                    </div>
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Algorithm</th>
-                                    <th>Category</th>
-                                    <th>Time Complexity</th>
-                                    <th>Comparisons</th>
-                                    <th>Swaps</th>
-                                    <th>Execution Time (ms)</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>Process</th><th>Type</th><th>What it means</th><th>Comparisons</th><th>Swaps</th><th>Execution time</th></tr></thead>
                             <tbody id="benchmarkTableBody">
-                                <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Click 'Execute Benchmark in C' to view performance analysis...</td></tr>
+                                <tr><td colspan="6" class="empty-cell">Running the first report…</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -237,17 +493,39 @@
             </div>
         </section>
 
-        <!-- LIVE C CONSOLE TERMINAL WINDOW -->
-        <div class="glass-card" style="margin-top: 2rem;">
+        <!-- ACTIVITY LOG -->
+        <div class="glass-card log-card" id="logCard">
             <div class="card-header">
-                <h3 class="card-title" style="font-size: 0.95rem; color: var(--text-muted);"><i class="fa-solid fa-terminal"></i> Native C Executable Output Log</h3>
+                <h3 class="card-title log-title"><i class="fa-solid fa-terminal"></i> Activity log <span class="badge" id="logCount">1</span></h3>
+                <div class="header-actions">
+                    <button class="btn btn-secondary btn-small" type="button" onclick="clearLog()"><i class="fa-solid fa-eraser"></i> Clear</button>
+                    <button class="btn btn-secondary btn-small" type="button" id="logToggle" onclick="toggleLog()" aria-expanded="true"><i class="fa-solid fa-chevron-down"></i></button>
+                </div>
             </div>
-            <div id="consoleLog" class="terminal-window">
-                <div class="terminal-line"><span class="terminal-prompt">$</span> Smart Warehouse C Core (warehouse.exe) bridge initialized.</div>
+            <div id="consoleLog" class="terminal-window" role="log" aria-live="polite">
+                <div class="terminal-line"><span class="terminal-prompt">$</span> Apex Tech Logistics C operations core initialized.</div>
             </div>
         </div>
-
     </main>
+
+    <footer class="site-footer">
+        <span>© Apex Tech Logistics · Smarter logistics, in motion</span>
+        <span class="muted">Inventory, routing and optimisation powered by a native C engine</span>
+    </footer>
+
+    <button class="to-top" id="toTop" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-arrow-up"></i></button>
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+    <dialog id="confirmDialog" class="dialog">
+        <form method="dialog">
+            <h3 id="confirmTitle">Are you sure?</h3>
+            <p id="confirmText"></p>
+            <div class="dialog-actions">
+                <button class="btn btn-secondary" value="cancel" type="submit">Cancel</button>
+                <button class="btn btn-danger" value="ok" type="submit" id="confirmOk">Confirm</button>
+            </div>
+        </form>
+    </dialog>
 
     <script src="app.js"></script>
 </body>

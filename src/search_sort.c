@@ -169,7 +169,7 @@ void run_algorithm_benchmark(Item arr[], int size, BenchmarkResult results[], in
     quick_sort_items(copy, 0, size - 1, 1, &comp_qs, &swap_qs);
     clock_t end = clock();
 
-    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "QuickSort (O(N log N))");
+    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "Fast Product Sort");
     results[idx].element_count = size;
     results[idx].time_taken_ms = ((double)(end - start) / CLOCKS_PER_SEC) * 1000.0;
     results[idx].comparisons = comp_qs;
@@ -183,7 +183,7 @@ void run_algorithm_benchmark(Item arr[], int size, BenchmarkResult results[], in
     merge_sort_items(copy, 0, size - 1, 1, &comp_ms);
     end = clock();
 
-    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "MergeSort (O(N log N))");
+    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "City Stock Merge");
     results[idx].element_count = size;
     results[idx].time_taken_ms = ((double)(end - start) / CLOCKS_PER_SEC) * 1000.0;
     results[idx].comparisons = comp_ms;
@@ -197,7 +197,7 @@ void run_algorithm_benchmark(Item arr[], int size, BenchmarkResult results[], in
     insertion_sort_items(copy, size, 1, &comp_is, &swap_is);
     end = clock();
 
-    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "InsertionSort (O(N^2))");
+    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "Daily Sales Insert");
     results[idx].element_count = size;
     results[idx].time_taken_ms = ((double)(end - start) / CLOCKS_PER_SEC) * 1000.0;
     results[idx].comparisons = comp_is;
@@ -211,7 +211,7 @@ void run_algorithm_benchmark(Item arr[], int size, BenchmarkResult results[], in
     linear_search_array(arr, size, target_id, &comp_ls);
     end = clock();
 
-    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "Linear Search (O(N))");
+    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "Store Item Search");
     results[idx].element_count = size;
     results[idx].time_taken_ms = ((double)(end - start) / CLOCKS_PER_SEC) * 1000.0;
     results[idx].comparisons = comp_ls;
@@ -225,7 +225,7 @@ void run_algorithm_benchmark(Item arr[], int size, BenchmarkResult results[], in
     binary_search_array(copy, size, target_id, &comp_bs);
     end = clock();
 
-    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "Binary Search (O(log N))");
+    snprintf(results[idx].algorithm_name, sizeof(results[idx].algorithm_name), "Quick Item Lookup");
     results[idx].element_count = size;
     results[idx].time_taken_ms = ((double)(end - start) / CLOCKS_PER_SEC) * 1000.0;
     results[idx].comparisons = comp_bs;

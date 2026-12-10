@@ -216,7 +216,7 @@ bool peek_order(OrderQueue* queue, Order* out_order) {
 }
 
 void print_order_queue(OrderQueue* queue) {
-    printf("\n=== PENDING ORDER QUEUE (FIFO) ===\n");
+    printf("\n=== PENDING ORDERS (OLDEST FIRST) ===\n");
     printf("%-8s %-20s %-20s %-8s %-10s %-10s\n",
            "Order ID", "Customer", "Item", "Qty", "Total ($)", "Status");
     printf("-----------------------------------------------------------------------------\n");
